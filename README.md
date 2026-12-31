@@ -1,7 +1,14 @@
-# MSOA Lab 9 · Payments
+# Payments microservice
 
-Rahil Msouhli
+Payment capture, refund and accounting. One independently built service in the semester e-commerce architecture.
 
-Independent Node 24 build context. Run docker build -t msoa-lab9-payments:local . from this folder. The group launcher creates the runtime identity and starts dependencies. Run node tools/prepare.mjs followed by docker compose up --build -d from the team directory. Do not distribute generated keys.
+- [Lab 1–9 implementation and limitations](docs/LABS-1-9.md)
+- [REST contract](contracts/payments.openapi.json)
+- [Kubernetes manifests](kubernetes/)
+- [Team integration](https://github.com/Maaskk/msoa-final-team)
+- [Docker Hub](https://hub.docker.com/r/silent884/msoa-final-payments)
 
-The service uses mTLS on port 9443 within the Compose network. See the group report for route permissions and recorded checks.
+## Run
+Use the team repository to generate identity certificates. For standalone Docker, set DB_PASSWORD and IDENTITY_DIR (the directory containing this service’s keys) then run `docker compose up --build`. Dependencies on other microservices and brokers require the team Compose stack.
+
+Run `npm test` for static validation.
